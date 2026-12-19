@@ -1,0 +1,324 @@
+.pilot {
+  --orange: #ff6e00;
+  --ink: #14160e;
+  --paper: #c7c9a8;
+  min-height: 100svh;
+  padding: 1.2vw 4.5vw 3vw;
+  background:
+    radial-gradient(ellipse 65% 42% at 82% 8%, rgba(255, 245, 210, 0.38), transparent 68%),
+    radial-gradient(ellipse 50% 42% at 14% 78%, rgba(255, 110, 0, 0.09), transparent 70%),
+    var(--paper);
+  color: var(--ink);
+  font: 500 16px 'Inter Tight', sans-serif;
+}
+
+.pilotNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border: 1px solid rgba(20, 22, 14, 0.35);
+  border-radius: 10px;
+  background: rgba(244, 242, 222, 0.72);
+  backdrop-filter: blur(12px);
+}
+.pilotNav .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.pilotNav .stripes {
+  display: block;
+  width: 22px;
+  height: 13px;
+  transform: skew(-34deg);
+  background: linear-gradient(90deg, var(--orange) 42%, transparent 42% 58%, var(--orange) 58%);
+}
+.pilotNavLinks {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pilotNavLinks a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: background 0.18s ease;
+}
+.pilotNavLinks a:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.pilotNavLinks .activeLink {
+  background: var(--orange);
+  color: #101108;
+}
+.pilot a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HERO */
+.pilotHero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3vw;
+  align-items: center;
+  padding: 28px 0 22px;
+}
+.pilotMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 12px monospace;
+  letter-spacing: 0.12em;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(20, 22, 14, 0.25);
+  background: rgba(246, 244, 226, 0.72);
+}
+.pilotHero h1 {
+  font: 400 clamp(54px, 7.2vw, 108px) / 0.94 Anton, sans-serif;
+  margin: 14px 0 10px;
+  letter-spacing: -0.02em;
+}
+.pilotHero h1 span {
+  color: var(--orange);
+}
+.pilotHero p {
+  max-width: 520px;
+  line-height: 1.48;
+  font-size: clamp(16px, 1.25vw, 19px);
+  border-left: 4px solid var(--orange);
+  padding-left: 14px;
+  margin: 0 0 20px;
+}
+
+/* SQUARE ARCHITECTURAL BUTTONS */
+.pilot button,
+.pilotFooter a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: rgba(248, 246, 230, 0.85);
+  border: 1px solid rgba(20, 22, 14, 0.3);
+  padding: 11px 18px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(20, 22, 12, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.pilot button:hover,
+.pilotFooter a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20, 22, 12, 0.14);
+}
+.pilot .primaryBtn {
+  background: var(--orange);
+  border-color: #16180f;
+  color: #101108;
+  box-shadow: 0 8px 22px rgba(255, 110, 0, 0.3);
+}
+.pilot .primaryBtn:hover {
+  background: #ff8526;
+}
+.pilotActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.pilotLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+}
+.pilotLegend span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(248, 246, 230, 0.6);
+  border: 1px solid rgba(20, 22, 14, 0.18);
+}
+.pilotLegend b {
+  color: #a94700;
+  margin-right: 4px;
+}
+
+/* PHOTOREALISTIC PIP + OPTICAL LENS — 100% SEAMLESS #c7c9a8 VIGNETTE BLEND */
+.pilotVisual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #c7c9a8;
+  border-radius: 16px;
+}
+.pilotVisual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 72% at 62% 52%, transparent 56%, #c7c9a8 96%),
+    linear-gradient(to right, #c7c9a8 0%, transparent 18%, transparent 86%, #c7c9a8 100%),
+    linear-gradient(to bottom, #c7c9a8 0%, transparent 18%, transparent 84%, #c7c9a8 100%);
+}
+.pilotVisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  display: block;
+  filter: brightness(1.03) contrast(0.99);
+}
+.pilotBadge {
+  z-index: 2;
+}
+.pilotBadge {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: rgba(24, 29, 20, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 249, 218, 0.24);
+  color: #fff8df;
+  font: 700 11px monospace;
+  letter-spacing: 0.1em;
+}
+.pilotBadge svg {
+  color: var(--orange);
+}
+
+/* STATUS BAR */
+.pilotStatusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(20, 22, 14, 0.22);
+  background: rgba(248, 246, 230, 0.68);
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.pilotStatusBar .err {
+  color: #8b2608;
+}
+.calTrack {
+  width: 160px;
+  height: 5px;
+  border-radius: 4px;
+  background: rgba(20, 22, 14, 0.14);
+  overflow: hidden;
+  flex: none;
+}
+.calFill {
+  height: 100%;
+  background: var(--orange);
+  transition: width 0.25s ease;
+}
+
+/* SQUARE LAUNCHER DOCK */
+.pilotDock {
+  position: relative;
+  min-height: 270px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: rgba(34, 39, 28, 0.92);
+  border: 1px solid rgba(255, 249, 218, 0.14);
+  border-radius: 16px;
+  box-shadow: 0 24px 56px rgba(20, 22, 12, 0.26);
+  perspective: 900px;
+  overflow: hidden;
+}
+.pilotDock button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(238, 237, 214, 0.95);
+  border: 1px solid rgba(20, 22, 14, 0.25);
+  color: #14160e;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.tileIndex {
+  font: 700 12px monospace;
+  opacity: 0.55;
+}
+.tileIcon {
+  width: 34px;
+  height: 34px;
+  color: var(--orange);
+  margin: 14px 0 8px;
+}
+.pilotDock b {
+  font-size: clamp(20px, 2vw, 30px);
+  letter-spacing: -0.02em;
+}
+.pilotDock small {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+.pilotDock button[aria-pressed='true'] {
+  background: var(--orange);
+  color: #101108;
+}
+.pilotDock button[aria-pressed='true'] .tileIcon {
+  color: #101108;
+}
+.pilotDock button[data-focus='true'] {
+  transform: translateY(-6px) rotateX(4deg);
+  box-shadow: 0 16px 32px rgba(255, 110, 0, 0.28);
+}
+.gazeCursor,
+.calDot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 3px #101108, 0 0 22px rgba(255, 110, 0, 0.75);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pilotFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .pilot { padding: 14px; }
+  .pilotHero { grid-template-columns: 1fr; }
+  .pilotDock { grid-template-columns: 1fr; }
+  .pilotStatusBar { flex-direction: column; align-items: flex-start; }
+  .calTrack { width: 100%; }
+}

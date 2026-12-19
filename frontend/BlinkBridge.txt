@@ -1,0 +1,80 @@
+#Speak with a blink
+BlinkBridge helps someone choose words and speak them aloud when using a keyboard, mouse or their own voice is difficult. A laptop camera watches for a deliberate gesture. The user reviews the message before anyone hears it.
+##What problem are we solving?
+Imagine trying to say “I need water.” The phrase lights up and you close your eyes to choose it. Halfway through the blink, the camera loses your face. When you reappear, the highlight may have moved. Which phrase did you mean?
+BlinkBridge treats that missing information as a reason to pause. In Recovery mode, the interrupted attempt is cancelled. After tracking stabilizes, the first valid gesture resumes scanning. A fresh gesture makes the selection.
+##Who could use it?
+The intended users are people who can make a repeatable eye or eyebrow gesture but find speech or hand control difficult. A communication partner can help position the camera, choose a language and adjust timing. A single switch offers another way to select.
+This is a form of augmentative and alternative communication (AAC). The user decides what to say. The software helps them select, edit and voice their words.
+##What makes the project worth testing?
+Webcam gestures, phrase boards and speech synthesis are established ideas. Our research question is narrower. Can separating recovery from selection reduce unwanted choices after an interruption without making communication too slow?
+The extra gesture costs time and effort. We need to measure both the errors it prevents and the deliberate selections it delays or misses.
+##Project status
+The team has a working browser prototype and a separate backend for evaluation. Integration and testing with intended users remain open. BlinkBridge is a hackathon prototype with no clinical validation or emergency-response capability.
+#From a gesture to a spoken message
+##The phrase board
+1. Choose an input. Start the camera in even light and keep your eyes open for three seconds. Alternatively, use the keyboard demo. Settings also offers eyebrow input and single-switch selection.
+2. Wait for the orange highlight. The board cycles through large choices so the user can select without pointing. When “I need water” lights up, close both eyes. The board holds the current choice during the gesture.
+3. Reopen to select. The default long-blink threshold is 650 milliseconds. A qualifying gesture adds the phrase to the draft. A short ordinary blink should leave the draft unchanged.
+4. Review the draft. Undo a mistaken selection, clear the message or use the letter rows to spell something new. Recent choices and optional word suggestions can reduce repeated input.
+5. Select Confirm to Speak. The browser reads the message using the chosen available voice. English and Tamil text can be displayed together. Tamil speech depends on the device having a suitable voice.
+##Pip, the 3D guide
+Pip is a Three.js character with articulated arms, headphones, blinking eyes and a moving mouth. Drag to rotate Pip or tap to hear the current instruction. The homepage scroll sequence introduces the three actions of looking, blinking and speaking.
+Pip reads prepared guidance. Speech output for a user’s draft is a separate action. The guide does not infer what the person wants to say.
+##Eye Pilot, an experimental launcher
+Follow five dots to calibrate the on-page pointer. Look toward a tile, wink left to select it, wink right to show details or blink twice to open the destination. A mouse can practice the same actions.
+Eye Pilot controls three BlinkBridge destinations within its launcher. It does not control the desktop. The phrase board uses timed scanning, so it does not require precise gaze pointing.
+#How BlinkBridge works
+##What runs in the browser
+React and TypeScript manage the board, settings and draft. GSAP drives the scroll sequence. Three.js renders Pip. Browser speech synthesis provides instructions and message playback.
+With permission, MediaPipe Face Landmarker processes camera frames on the device. The board estimates eye openness from eyelid distances relative to eye width. It checks light, movement, face position and frame timing before accepting gestures.
+Eye Pilot uses iris positions relative to eye landmarks. It maps calibrated movement to the launcher and smooths the pointer. Separate eye-closure scores distinguish winks from bilateral blinks. These estimates can drift as head position changes.
+##Two backend implementations
+The local preview uses a Node.js API and SQLite. Diagnostics reads and writes trial summaries at /api/trials and exports /api/trials.csv. This supports local demonstrations independently of the Python service.
+Sudeshna’s backend/evaluation branch uses FastAPI, Pydantic and SQLite. Its README calls the project Oculatch. The branch documents bilingual phrase management, a 247-letter Tamil matrix, calibration profiles, signal reliability, offline synchronization and replay tests.
+These services use different data formats. The current preview does not send its trials to FastAPI. Features documented on that branch still need end-to-end verification in BlinkBridge.
+##Privacy boundaries
+Camera frames stay in the browser during tracking. The local trial API stores summaries and excludes camera images and message drafts. Recent phrases can remain on the device. A shared device therefore needs a clear history policy.
+For integrated testing, use anonymous participant codes and only the required numeric measurements. Check exported files for personal content, confirm voice processing on the target device and agree on deletion dates before collecting participant data.
+#Integration and delivery plan
+##Reproduce the current preview
+Use Node.js 26 in the frontend workspace. Run npm ci --legacy-peer-deps and then npm run dev. Open the local address printed by Vite in a browser with WebGL 2. Use the Phrase Board link for a camera-free demonstration.
+In a separate checkout of backend/evaluation, open the backend folder. Create and activate a Python virtual environment, install requirements with pip install -r requirements.txt and run uvicorn app.main:app --host 127.0.0.1 --port 8000. Check /api/health and the interactive /docs page.
+##Arun owns the frontend connection
+Add one API adapter for the local and FastAPI implementations. Show which service is active. Load bilingual presets from GET /api/phrases and keep their order fixed during a scan. Preserve a local fallback if the service is unavailable.
+Map Fixed, Calibrated and Recovery to FIXED, CALIBRATED and CALIBRATED_RECOVERY. Keep user speech available even when evaluation logging fails.
+##Sudeshna owns the evaluation service
+Confirm allowed frontend origins and validate the session and trial payloads against the branch contract. Create a session with POST /api/sessions, start a trial with POST /api/sessions/{session_id}/trials and finish it with PATCH /api/trials/{trial_id}.
+Verify event IDs prevent double counting after a retry. Compare stored outcomes with GET /api/results and the trial rows from GET /api/export.csv?scope=trials.
+##Joint acceptance check
+Run one scripted attempt from each detector mode. Disconnect the service during one attempt, reconnect and check that each trial appears exactly once. Verify that no draft or camera image reaches the export. Keep synthetic runs separate from participant results.
+Agree on the public name and update the README, which still describes an earlier face dashboard. The current navigation opens Eye Pilot.
+#How we will evaluate the idea
+##Compare three approaches
+Fixed uses a common threshold. Calibrated adjusts recognition to the individual. Recovery adds explicit handling for interruptions. Replay the same input trace through all three to isolate how the decision rules differ.
+For live sessions, rotate the order of the modes so practice effects are less likely to favor the last one. Keep the requested phrase, scan speed and environment comparable. Allow breaks and stop if the person feels tired or uncomfortable.
+##Test cases and expected outcomes
+Ordinary blink. The user watches the board without attempting a selection. Record every unintended addition to the draft.
+Deliberate blink. Ask for a known phrase. Record whether the correct item appears and how long it takes to reach confirmed speech.
+Camera interruption. Cover the camera during a hold. In Recovery mode, no item should be added from that attempt. The first valid gesture after stable tracking should resume only.
+Boundary case. Begin closing the eyes as the highlight changes. Check the resulting item against the intended phrase and the item highlighted at gesture onset.
+##Measures to report
+Report unintended selections per minute of active scanning, missed attempts divided by deliberate attempts, and recoveries with a wrong selection divided by interruptions. Show raw counts and mark a rate unavailable when its denominator is zero.
+Also report completed tasks out of tasks started, median time to confirmed speech and the number of corrections. Ask users which mode felt easiest and whether the extra recovery gesture was acceptable.
+##What we can claim today
+The frontend build passed. Simulations distinguished left wink, right wink, double blink and an ignored single blink. A simulated interruption also exercised recovery. Physical webcam accuracy, Tamil audio, FastAPI integration and user outcomes remain unverified. No accuracy percentage is established.
+#Three-minute hackathon demo
+##0:00–0:30    Give the audience a reason to care
+“Imagine needing a glass of water and having only one reliable movement available. BlinkBridge lets you use that movement to choose a phrase. The tricky part is deciding what the computer should do when it loses sight of you.”
+##0:30–1:10    Show a successful message
+Open the phrase board in demo mode and wait for scanning. Hold Space for about one second while “I need water” is highlighted, then release. Show the draft and the separate confirmation action. Explain that Space simulates a deliberate blink.
+##1:10–2:00    Demonstrate the critical failure case
+In Recovery mode, hold Space and press C to simulate a covered camera. Release Space while covered. Press C again to restore tracking. Wait for the ready prompt. Complete one deliberate hold to resume, then another to choose.
+Point to the draft after each step. The audience should see exactly when the application accepts a choice. If the observed behavior differs, describe it as a test failure.
+##2:00–2:35    Show the alternate interaction
+Open Eye Pilot. Select a tile, show its options and open it. Use the mouse if camera calibration is unreliable and identify the fallback. Tap Pip to hear guidance if a compatible local voice is installed.
+##2:35–3:00    Close with the research question
+“We want people to stay in control of their words even when the camera fails. Our next test measures whether the reduction in unwanted choices justifies the extra time and effort of resuming.”
+##Project references
+GitHub repository   https://github.com/arun-2124/ecmod
+On branch backend/evaluation, see README.md, docs/API_CONTRACT.md and docs/DETECTOR_SPEC.md. Local implementation references include gate.ts, tracking.ts, main.tsx, bot.tsx, pilot.tsx, gaze.ts and api.ts.

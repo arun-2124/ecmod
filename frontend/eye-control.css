@@ -1,0 +1,361 @@
+.eyeCtrlSection {
+  position: relative;
+  padding: 5vw 4.5vw;
+  background:
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(255, 244, 206, 0.34), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 10% 85%, rgba(255, 110, 0, 0.08), transparent 70%),
+    transparent;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.ecHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.ecHeader h2 {
+  font: 400 clamp(46px, 6vw, 88px) / 0.94 Anton, sans-serif;
+  margin: 10px 0;
+}
+.ecHeader h2 span {
+  color: var(--orange);
+}
+.ecHeader p {
+  max-width: 560px;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.45;
+  border-left: 4px solid var(--orange);
+  padding-left: 14px;
+  margin: 0;
+  opacity: 0.9;
+}
+.ecControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.ecBtn,
+.ecSelect {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(25, 27, 16, 0.28);
+  background: rgba(248, 246, 232, 0.85);
+  color: #14160e;
+  font: 700 13px 'Inter Tight', sans-serif;
+  box-shadow: 0 4px 12px rgba(20, 22, 12, 0.08);
+  cursor: pointer;
+}
+.ecBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ecPrimary {
+  background: var(--orange);
+  border-color: #14160e;
+  color: #101108;
+  box-shadow: 0 8px 20px rgba(255, 110, 0, 0.28);
+}
+.ecToggleOn {
+  border-color: var(--orange);
+  background: rgba(255, 244, 226, 0.95);
+}
+
+.ecGestureStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ecGestureStrip span {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: rgba(248, 246, 232, 0.68);
+  border: 1px solid rgba(25, 27, 16, 0.18);
+  color: var(--ink);
+}
+.ecGestureStrip b {
+  color: #b14a00;
+  margin-right: 5px;
+}
+
+.ecDraftCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 18px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 27, 16, 0.26);
+  background: linear-gradient(145deg, rgba(255, 253, 244, 0.88), rgba(238, 237, 218, 0.72));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 30px rgba(20, 22, 12, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  margin-bottom: 14px;
+}
+.ecDraftLeft {
+  flex: 1;
+  min-width: 240px;
+}
+.ecDraftLeft small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 11px monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.62;
+}
+.ecDraftValue {
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 700;
+  color: #14160e;
+  margin: 6px 0 4px;
+  min-height: 1.4em;
+  word-break: break-word;
+}
+.ecPlaceholder {
+  opacity: 0.45;
+  font-weight: 500;
+  font-size: 0.8em;
+}
+.ecCaret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--orange);
+  vertical-align: -0.12em;
+  margin-left: 3px;
+  animation: ecBlink 1s step-end infinite;
+}
+@keyframes ecBlink {
+  50% { opacity: 0; }
+}
+.ecStatus {
+  font-size: 13px;
+  color: #9e4200;
+  font-weight: 600;
+}
+.ecDraftActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ecSuggestions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ecSuggestions small {
+  font: 700 11px monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  margin-right: 4px;
+}
+.ecSugBtn {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(25, 27, 16, 0.24);
+  background: rgba(255, 252, 238, 0.78);
+  color: #14160e;
+  font: 700 13px monospace;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.ecKeyboard {
+  position: relative;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(25, 27, 16, 0.24);
+  background: rgba(28, 33, 23, 0.92);
+  box-shadow: 0 24px 52px rgba(20, 22, 12, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.ecKeyboard.isPaused {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+.ecGazeDot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 3px solid #fff;
+  box-shadow: 0 0 20px rgba(255, 110, 0, 0.9);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+}
+.ecKeyRow {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.ecKey {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  max-width: 82px;
+  height: clamp(48px, 6.4vw, 68px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 249, 218, 0.16);
+  background: rgba(242, 240, 220, 0.94);
+  color: #14160e;
+  font: 700 clamp(16px, 1.5vw, 22px) 'Inter Tight', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(16, 18, 12, 0.45);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+.ecKey:hover,
+.ecKey.isDwell,
+.ecSugBtn.isDwell {
+  background: #ff801f;
+  color: #101108;
+  transform: translateY(-2px);
+}
+.ecWide {
+  flex: 3.4;
+  max-width: 340px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.ecMed {
+  flex: 1.5;
+  max-width: 150px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+.ecSpeakKey {
+  background: var(--orange);
+  color: #101108;
+}
+.ecDwellBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 5px;
+  background: #101108;
+  pointer-events: none;
+}
+
+.ecDesktopCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(25, 27, 16, 0.22);
+  background: rgba(248, 246, 232, 0.72);
+}
+.ecDesktopIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #101108;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.ecDesktopCopy {
+  flex: 1;
+  min-width: 240px;
+}
+.ecDesktopCopy b {
+  display: block;
+  font-size: 15px;
+  color: #14160e;
+}
+.ecDesktopCopy p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #25281a;
+}
+.ecDesktopCmd {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #1b2016;
+  color: #fff8df;
+  font: 600 12px monospace;
+}
+.ecDesktopCmd svg {
+  color: var(--orange);
+  flex: none;
+}
+.ecDesktopCopy code {
+  background: rgba(25, 27, 16, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .eyeCtrlSection { padding: 36px 16px; }
+  .ecKeyboard { padding: 10px; }
+  .ecKeyRow { gap: 4px; }
+  .ecKey { height: 46px; font-size: 14px; }
+}
+.scanModes{display:flex;border:1px solid #313322;border-radius:12px;padding:3px;background:#efefdb;color:#212316}
+.scanModes button{padding:10px 13px;font-size:14px;font-weight:700;border-radius:9px}
+.scanModes [aria-pressed=true]{background:#24291c;color:#fffbe7}
+.scanPanel{background:#22271b;color:#faf6e6;border-radius:20px;padding:clamp(9px,1.4vw,22px);margin:12px 0;box-shadow:0 13px 24px #21251823}
+.scanTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;margin-bottom:12px}
+.scanTools strong{color:#ffa352;font-size:19px}
+.scanTools select{margin-left:auto;padding:7px}
+.scanGrid{display:grid;gap:6px;margin-bottom:12px}
+.scanLine,.scanGroup{display:flex;width:100%;gap:5px}
+.scanLine button{background:#f1efda;color:#202216;min-height:clamp(39px,6.2vh,66px);border-radius:9px;align-items:center;flex:1;min-width:0;font-size:clamp(17px,1.7vw,28px);font-weight:700;transition:background .12s}
+.scanGroup span{flex:1;min-width:0}
+.scanLine.lit button,.scanLine button.lit{background:#ff7a0a;color:#15160e;box-shadow:inset 0 -4px #a7470e}
+.scanLine.chosen{outline:2px solid #ff7a0a;border-radius:10px}
+.scanLine:has(~.chosen),.chosen~.scanLine{opacity:.66}
+.scanLine button:hover,.scanLine button:focus-visible{outline:2px solid white}
+.holding .lit{outline:3px solid #fff;border-radius:9px}
+.scanPanel .ecPrimary:disabled{opacity:1;color:#f3efd7;background:none;border:0;box-shadow:none;padding:2px}
+@media(max-width:680px){.scanTools{gap:5px}.scanTools span{order:3;width:100%;font-size:13px}.scanTools strong{font-size:15px}.scanLine:nth-child(5) button,.scanLine.chosen button:last-child{font-size:clamp(10px,2.7vw,16px)}.scanLine,.scanGroup{gap:2px}.scanLine button{padding:0}.scanTools select{font-size:12px}}
+@media(min-width:650px) and (max-height:900px){
+.eyeCtrlSection:has(.scanPanel){padding:14px 6vw 20px 4vw}
+.eyeCtrlSection:has(.scanPanel) .ecHeader{gap:9px;margin-bottom:10px}
+.eyeCtrlSection:has(.scanPanel) .meta{display:none}
+.eyeCtrlSection:has(.scanPanel) h2{font-size:44px;margin:0 0 6px}
+.eyeCtrlSection:has(.scanPanel) .ecHeader p{font-size:14px;max-width:680px}
+.eyeCtrlSection:has(.scanPanel) .ecDraftCard{padding:8px 12px;gap:6px;margin-bottom:0}
+.eyeCtrlSection:has(.scanPanel) .ecDraftActions{gap:4px}
+.eyeCtrlSection:has(.scanPanel) .ecBtn{padding:8px 9px}
+.eyeCtrlSection:has(.scanPanel) .ecDraftValue{font-size:18px;margin:2px 0}
+.eyeCtrlSection:has(.scanPanel) .ecDraftLeft{min-width:210px}
+.scanPanel{padding:10px;margin:8px 0}
+.scanTools{margin-bottom:7px}
+.scanGrid{margin-bottom:7px}
+}
+.scanLine.quickLine button{font-size:clamp(12px,1.35vw,18px);font-weight:700;line-height:1.1;min-height:clamp(46px,7vh,66px)}
+.quickLine .scanGroup span{display:grid;place-items:center;align-self:stretch;padding:3px;border-right:1px solid #15161035}
+.quickLine .scanGroup span:last-child{border:0}
+.quickLine:not(.lit) .scanGroup,.quickLine.chosen button:not(.lit){background:#cbd8ac}
+.scanLine.quickLine button:nth-child(-n+3),.quickLine .scanGroup span:nth-child(-n+3){flex:1.6}
+.scanLine.quickLine .scanGroup{flex:1}
+@media(max-width:680px){.scanLine.quickLine button,.scanLine:nth-child(6) button{font-size:clamp(10px,2.8vw,14px);overflow-wrap:anywhere}.quickLine .scanGroup span{padding:1px}}

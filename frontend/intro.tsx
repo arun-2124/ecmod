@@ -23,6 +23,7 @@ import { talk } from './bot'
 import { JumpingPip } from './jumping-pip'
 import { QuickBoard } from './quick-board'
 import { Pilot } from './pilot'
+import { EyeControl } from './eye-control'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -79,6 +80,7 @@ const SECTIONS = [
   ['story', 'Blink'],
   ['board', 'Phrases'],
   ['pilot', 'Eye Pilot'],
+  ['control', 'Eye Control'],
   ['guide', 'Guide'],
 ] as const
 
@@ -187,6 +189,17 @@ export function Introduction({
       overwrite: 'auto',
     })
   }
+
+  useEffect(() => {
+    if(location.hash !== '#control') return
+    let mounted=true
+    document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(!mounted)return
+      ScrollTrigger.refresh()
+      document.getElementById('control')?.scrollIntoView({behavior:'instant'})
+    }))
+    return ()=>{mounted=false}
+  }, [])
 
   function jumpTo(id: string) {
     setActiveNav(id)
@@ -444,6 +457,9 @@ export function Introduction({
       <section id="pilot" className="embeddedPilotWrap" aria-label="Eye Pilot">
         <Pilot embedded />
       </section>
+
+      {/* 05 — EYE CONTROL & EYE-TYPING KEYBOARD */}
+      <EyeControl />
 
       {/* 05 — WALKTHROUGH */}
       <section id="guide" className="walkthrough">

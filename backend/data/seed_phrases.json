@@ -1,0 +1,86 @@
+[
+  {
+    "phrase_id": "phr_yes",
+    "category": "responses",
+    "en_text": "Yes",
+    "ta_text": "ஆம்",
+    "sort_order": 10
+  },
+  {
+    "phrase_id": "phr_no",
+    "category": "responses",
+    "en_text": "No",
+    "ta_text": "இல்லை",
+    "sort_order": 20
+  },
+  {
+    "phrase_id": "phr_thank_you",
+    "category": "social",
+    "en_text": "Thank you",
+    "ta_text": "நன்றி",
+    "sort_order": 30
+  },
+  {
+    "phrase_id": "phr_need_water",
+    "category": "urgent_needs",
+    "en_text": "I need water",
+    "ta_text": "எனக்கு தண்ணீர் வேண்டும்",
+    "sort_order": 40
+  },
+  {
+    "phrase_id": "phr_open_window",
+    "category": "comfort",
+    "en_text": "Please open the window",
+    "ta_text": "தயவுசெய்து ஜன்னலைத் திறக்கவும்",
+    "sort_order": 50
+  },
+  {
+    "phrase_id": "phr_need_break",
+    "category": "comfort",
+    "en_text": "I need a break",
+    "ta_text": "எனக்கு ஓய்வு வேண்டும்",
+    "sort_order": 60
+  },
+  {
+    "phrase_id": "phr_in_pain",
+    "category": "urgent_needs",
+    "en_text": "I am uncomfortable",
+    "ta_text": "எனக்கு அசௌகரியமாக உள்ளது",
+    "sort_order": 70
+  },
+  {
+    "phrase_id": "phr_call_caregiver",
+    "category": "caregiver_requests",
+    "en_text": "Please come closer",
+    "ta_text": "தயவுசெய்து அருகில் வாருங்கள்",
+    "sort_order": 80
+  },
+  {
+    "phrase_id": "phr_adjust_position",
+    "category": "caregiver_requests",
+    "en_text": "Please adjust my position",
+    "ta_text": "தயவுசெய்து என் நிலையை சரிசெய்யவும்",
+    "sort_order": 90
+  },
+  {
+    "phrase_id": "phr_too_bright",
+    "category": "comfort",
+    "en_text": "The light is too bright",
+    "ta_text": "வெளிச்சம் மிகவும் அதிகமாக உள்ளது",
+    "sort_order": 100
+  },
+  {
+    "phrase_id": "phr_wait_moment",
+    "category": "responses",
+    "en_text": "Please wait a moment",
+    "ta_text": "தயவுசெய்து ஒரு நிமிடம் காத்திருக்கவும்",
+    "sort_order": 110
+  },
+  {
+    "phrase_id": "phr_did_not_mean",
+    "category": "responses",
+    "en_text": "I did not mean that",
+    "ta_text": "தவறாக தேர்ந்தெடுக்கப்பட்டது",
+    "sort_order": 120
+  }
+]

@@ -1,0 +1,10 @@
+[project]
+name = "oculatch-backend"
+version = "1.0.0"
+description = "Oculatch — Interruption-Safe Single-Gesture AAC Evaluation, Calibration, Replay, and Bilingual Language Backend"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"

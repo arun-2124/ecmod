@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   Delete,
@@ -8,53 +8,83 @@ import {
   Check,
   Play,
   Pause,
-} from 'lucide-react'
-import { talk } from './bot'
+} from "lucide-react";
+import { talk } from "./bot";
 
 const PHRASES: [string, string][] = [
-  ['Yes', 'ஆம்'],
-  ['No', 'இல்லை'],
-  ['Thank you', 'நன்றி'],
-  ['I need water', 'எனக்கு தண்ணீர் வேண்டும்'],
-  ['Please open the window', 'தயவுசெய்து ஜன்னலைத் திறக்கவும்'],
-  ['I need a break', 'எனக்கு ஓய்வு வேண்டும்'],
-]
+  ["Yes", "ஆம்"],
+  ["No", "இல்லை"],
+  ["Thank you", "நன்றி"],
+  ["I need water", "எனக்கு தண்ணீர் வேண்டும்"],
+  ["Please open the window", "தயவுசெய்து ஜன்னலைத் திறக்கவும்"],
+  ["I need a break", "எனக்கு ஓய்வு வேண்டும்"],
+];
 
 export function QuickBoard() {
-  const [scanIndex, setScanIndex] = useState(0)
-  const [scanning, setScanning] = useState(true)
-  const [draft, setDraft] = useState<string[]>([])
-  const [confirming, setConfirming] = useState(false)
-  const [status, setStatus] = useState('')
+  const [catalog, setCatalog] = useState(PHRASES);
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    const controller = new AbortController();
+    fetch("/api/phrases", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!Array.isArray(data?.phrases)) return;
+        const presets = PHRASES.map(([en, ta]) => {
+          const item = data.phrases.find(
+            (p: { en_text: string }) => p?.en_text === en,
+          );
+          return [
+            en,
+            typeof item?.ta_text === "string" && item.ta_text.trim()
+              ? item.ta_text
+              : ta,
+          ] as [string, string];
+        });
+        setCatalog(presets);
+      })
+      .catch(() => {
+        /* Static or offline preview keeps the bundled presets. */
+      });
+    return () => controller.abort();
+  }, []);
+  const [scanIndex, setScanIndex] = useState(0);
+  const [scanning, setScanning] = useState(true);
+  const [draft, setDraft] = useState<string[]>([]);
+  const [confirming, setConfirming] = useState(false);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
-    if (!scanning || confirming) return
+    if (!scanning || confirming) return;
     const timer = window.setInterval(() => {
-      setScanIndex((i) => (i + 1) % PHRASES.length)
-    }, 1500)
-    return () => window.clearInterval(timer)
-  }, [scanning, confirming])
+      setScanIndex((i) => (i + 1) % PHRASES.length);
+    }, 1500);
+    return () => window.clearInterval(timer);
+  }, [scanning, confirming]);
 
   function pick(en: string) {
-    setDraft((prev) => [...prev, en])
-    setStatus(`Added "${en}" to draft`)
-    setConfirming(false)
+    setDraft((prev) => [...prev, en]);
+    setStatus(`Added "${en}" to draft`);
+    setConfirming(false);
   }
 
   function speakDraft() {
-    const text = draft.join('. ')
-    if (!text) return
-    const ok = talk(text)
+    const text = draft.join(". ");
+    if (!text) return;
+    const ok = talk(text);
     setStatus(
       ok
         ? `Speaking: "${text}"`
-        : 'Local English voice unavailable — draft shown below.',
-    )
-    setConfirming(false)
+        : "Local English voice unavailable — draft shown below.",
+    );
+    setConfirming(false);
   }
 
   return (
-    <section id="board" className="quickBoardSection" aria-label="Quick Phrases">
+    <section
+      id="board"
+      className="quickBoardSection"
+      aria-label="Quick Phrases"
+    >
       <div className="qbHead">
         <div>
           <div className="meta">INTERACTIVE / BILINGUAL AAC</div>
@@ -73,7 +103,7 @@ export function QuickBoard() {
             onClick={() => setScanning((s) => !s)}
           >
             {scanning ? <Pause size={15} /> : <Play size={15} />}
-            {scanning ? 'Pause scan' : 'Resume scan'}
+            {scanning ? "Pause scan" : "Resume scan"}
           </button>
           <a className="orange qbFullLink" href="?mode=demo">
             Full Camera &amp; Diagnostics <ArrowUpRight size={16} />
@@ -82,13 +112,13 @@ export function QuickBoard() {
       </div>
 
       <div className="qbGrid">
-        {PHRASES.map(([en, ta], i) => {
-          const active = scanning && !confirming && scanIndex === i
+        {catalog.map(([en, ta], i) => {
+          const active = scanning && !confirming && scanIndex === i;
           return (
             <button
               key={en}
               type="button"
-              className={'qbCard ' + (active ? 'isScanning' : '')}
+              className={"qbCard " + (active ? "isScanning" : "")}
               onClick={() => pick(en)}
               onMouseEnter={() => setScanIndex(i)}
             >
@@ -96,7 +126,7 @@ export function QuickBoard() {
               <b>{en}</b>
               <small>{ta}</small>
             </button>
-          )
+          );
         })}
       </div>
 
@@ -104,7 +134,9 @@ export function QuickBoard() {
         <div className="qbDraftText">
           <small>DRAFT PREVIEW</small>
           <div>
-            {draft.length ? draft.join(' · ') : 'Select a phrase above to build your message…'}
+            {draft.length
+              ? draft.join(" · ")
+              : "Select a phrase above to build your message…"}
           </div>
           {status && <span className="qbStatus">{status}</span>}
         </div>
@@ -122,9 +154,9 @@ export function QuickBoard() {
             className="qbBtn"
             disabled={!draft.length}
             onClick={() => {
-              setDraft([])
-              setConfirming(false)
-              setStatus('Draft cleared')
+              setDraft([]);
+              setConfirming(false);
+              setStatus("Draft cleared");
             }}
           >
             <RotateCcw size={15} /> Clear
@@ -159,5 +191,5 @@ export function QuickBoard() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,3 +1,9 @@
+# BlinkBridge public preview
+
+[Deployment guide](DEPLOYMENT.md) | [Security and privacy](SECURITY.md)
+
+The Vercel version uses browser-local trial storage and a read-only public API. The evaluation server described below runs separately on localhost.
+
 # Oculatch — Interruption-Safe Single-Gesture AAC
 
 **Oculatch** is a browser-local augmentative and alternative communication (AAC) prototype with an interruption-aware gesture safety state machine, onset-locked scanning, bilingual English/Tamil support (including a 2-step frequency-ordered Tamil *Uyir-Mei* matrix), and a reproducible 3-detector evaluation backend (`FIXED` vs. `CALIBRATED` vs. `CALIBRATED_RECOVERY`).

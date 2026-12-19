@@ -8,6 +8,10 @@ venv/
 .coverage
 htmlcov/
 
+# Node / Vite
+node_modules/
+dist/
+
 # Database & runtime artifacts
 backend/data/*.db
 backend/data/*.db-wal

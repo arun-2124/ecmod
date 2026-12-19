@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+:root{color-scheme:dark;--cyan:#45e6ff;--edge:#1c3548}
+.workspace{font:13px Inter,sans-serif;color:#c2d2e1;background:#040913;min-height:100svh}
+header,header b,nav,.system,h2,.upload,.mode,.dock,.progress,.toggle,h3,.axes{display:flex;align-items:center}
+header{height:70px;border-bottom:1px solid var(--edge);padding:0 2%;gap:24px;background:#080f1a}
+header b{gap:10px;font-size:21px;letter-spacing:-1px;color:white}
+header b svg,h2 svg,.mode svg,dd,.graph,.plot,.upload,.fps,dialog a{color:var(--cyan)}
+nav{margin:auto;gap:2.7vw;height:100%}
+button,select,input{cursor:pointer;transition:.2s}
+button:disabled{opacity:.4;cursor:default}
+button:hover,nav [aria-current=true]{color:var(--cyan)}
+nav button{height:100%;border-bottom:2px solid transparent}
+nav [aria-current=true]{border-color:currentColor}
+.system{gap:8px;color:#92e7d4;font-size:12px}
+.system i{background:#47e6b8;box-shadow:0 0 12px #28ffce;border-radius:50%;width:7px;height:7px}
+.desk{display:grid;grid-template-columns:clamp(230px,21vw,316px) 1fr clamp(230px,21vw,316px);height:calc(100svh - 70px);min-height:580px}
+aside{overflow:auto;padding:14px;scrollbar-width:thin;scrollbar-color:#234257 transparent;z-index:1}
+section,dialog,.dock{background:linear-gradient(145deg,#0e1b2aef,#08111de6);border:1px solid var(--edge);border-radius:14px}
+section{padding:clamp(13px,1.25vw,22px);margin-bottom:12px}
+h2{gap:9px;font-size:14px;font-weight:600;color:#edf6ff;margin-bottom:15px}
+h2 svg,.upload svg,.mode svg,header button svg{width:17px;height:18px}
+h3{font-size:21px;gap:12px;overflow-wrap:anywhere;color:white}
+small,.mode,.scan{font:11px monospace;letter-spacing:1px}
+small{color:#91afc6}
+dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px;font-size:12px;color:#94acc2}
+dd{text-align:right;font:13px monospace}
+.upload,select,.express button,.recenter{border:1px solid #26465d;background:#0a1827;border-radius:7px}
+.upload{justify-content:center;gap:8px;width:100%;padding:10px;margin-top:15px}
+.upload:hover,.express button:hover,.active{background:#0a394c!important;color:var(--cyan);border-color:#259ab9!important}
+.toggle,.progress,.axes{justify-content:space-between;width:100%}
+.toggle,label,.progress{display:block;margin-top:14px;font-size:12px}
+.toggle,.progress{display:flex}
+.toggle i{width:32px;border-radius:20px;background:#2b3d51;padding:3px}
+.toggle i:after{display:block;content:'';background:#95a9c1;width:13px;height:13px;border-radius:50%;transition:.2s}
+.toggle[aria-checked=true] i{background:#117e99}
+.toggle[aria-checked=true] i:after{transform:translateX(13px);background:#8bffff}
+select,input[type=range],progress{display:block;width:100%;margin-top:8px;accent-color:var(--cyan)}
+select{padding:9px;color:#e2efff}
+output{float:right;color:var(--cyan)}
+input[type=range],progress{height:5px}
+.stage{position:relative;isolation:isolate;min-width:0;background:radial-gradient(ellipse,#0f4160 0%,#07192c 44%,#040913 75%);overflow:hidden}
+.gridlines:before,.plot{background-image:linear-gradient(#5eb2ff0e 1px,transparent 1px),linear-gradient(90deg,#5eb2ff0e 1px,transparent 1px);background-size:36px 36px}
+.stage:before{content:'';position:absolute;inset:0}
+.viewport{position:absolute;inset:4% 0 14%}
+.rings{position:absolute;top:45%;left:50%;width:min(94%,65vh);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #30cff729;border-radius:50%;outline:1px dashed #38dfff35;outline-offset:12px;box-shadow:0 0 75px #009aff14,inset 0 0 55px #009aff14}
+.rings:before{content:'';position:absolute;inset:-6%;border-radius:50%;background:repeating-conic-gradient(#46c5ff55 0 .3deg,transparent .3deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 98%);animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mode,.recenter,.dock,.hint,.notice,.scan{position:absolute}
+.mode{top:25px;left:3%;gap:10px;text-transform:uppercase;color:#9ec0d6}
+.recenter{right:3%;top:16px;padding:9px}
+.dock,.hint,.scan,.notice{left:50%;transform:translateX(-50%);white-space:nowrap}
+.dock{bottom:22px;padding:7px;gap:4px;box-shadow:0 8px 40px #0008}
+.dock button{padding:11px;border-radius:8px}
+.dock svg{width:20px;height:20px}
+.dock button:first-child{background:var(--cyan);color:#001523}
+.hint{bottom:94px;color:#8ba6bb;font-size:12px}
+.notice,.scan{top:12%;color:#91efff;background:#0b1e30;padding:12px;border-radius:8px;z-index:4;max-width:94%;white-space:normal}
+.plot{height:clamp(84px,13vh,150px);background-size:16px 16px;background-color:#04111f;border-radius:8px}
+.plot svg{width:100%;height:100%;filter:drop-shadow(0 0 3px #20d5ff)}
+.axes{color:#8aaac1;font-size:12px}
+.axes strong{display:block;margin-top:6px;color:white;font:15px monospace}
+.express{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.express button{font-size:12px;padding:7px}
+.fps{font-size:22px}
+.graph{height:44px;width:100%}
+.view1 .desk{grid-template-columns:clamp(245px,24vw,345px) 1fr}
+.view1 .right,.view2 .left{display:none}
+.view2 .desk{grid-template-columns:1fr clamp(245px,24vw,345px)}
+dialog{position:fixed;inset:0;margin:auto;padding:25px;width:min(360px,94vw);box-shadow:0 0 0 100vmax #0009;z-index:5}
+dialog h2{justify-content:space-between}
+dialog a{display:block;margin-top:22px}
+@media(max-width:1000px){
+.system{display:none}
+.desk{grid-template-columns:205px 1fr 205px}
+aside{padding:6px}
+.dock button{padding:7px}.dock{gap:1px}
+}
+@media(min-width:721px) and (max-width:900px){
+.desk{grid-template-columns:184px 1fr 184px}
+header{gap:10px;height:58px}
+.desk{height:calc(100svh - 58px)}
+section{padding:10px;margin-bottom:7px}
+nav{font-size:12px}
+.axes strong{font-size:12px}
+.hint{font-size:10px}
+.dock button{padding:6px}
+.viewport{inset:10% 0 21%}
+.mode{font-size:9px;gap:5px}
+}
+@media(max-height:790px){
+section{padding-block:10px;margin-bottom:8px}
+h2{margin-bottom:8px}
+dl,.toggle,label,.progress,.upload{margin-top:9px}
+.plot{height:76px}
+.graph{height:32px}
+.viewport{bottom:20%}
+}
+@media(max-width:720px){
+header{flex-wrap:wrap;height:auto;gap:10px;padding:12px 16px 0;justify-content:space-between}
+nav{order:3;width:100%;justify-content:space-between;height:36px}
+.desk,.view1 .desk,.view2 .desk{display:flex;flex-wrap:wrap;height:auto}
+.stage{order:-1;width:100%;height:clamp(500px,72svh,720px)}
+aside{width:50%}.view1 aside,.view2 aside{width:100%}
+}
+@media(max-width:510px){aside{width:100%}.mode{font-size:10px}.viewport{bottom:22%}}
+@media(prefers-reduced-motion:reduce){.rings:before{animation:none}}
+.workspace{--cyan:#a33800;--edge:#676c50;color:#1c2014;background:#c9ccaa;font-family:'Inter Tight',sans-serif;color-scheme:light}
+.workspace header{background:#c9ccaa;border:1px solid #353921}
+.workspace header b{font-weight:900;font-style:italic;font-size:24px;color:#161808}
+.workspace header b svg{color:#ed6500}
+.workspace nav [aria-current=true]{color:#121408;border-color:#ff7300}
+.workspace section,.workspace dialog,.workspace .dock{background:#ededd6;border:1px solid #5d6248;box-shadow:0 5px 12px #49442010}
+.workspace :is(h2,h3,dt,small,dd,.axes,.axes strong,.mode,.hint,.system){color:#222715}
+.workspace h2{font-size:16px;font-weight:700}
+.workspace .stage{background:radial-gradient(ellipse,#fff6cf,#c9ccaa 70%)}
+.workspace .rings{border-color:#7c7d52;outline-color:#484a30;box-shadow:0 10px 64px #55502427}
+.workspace .rings:before{background:repeating-conic-gradient(#805b23 0 .3deg,transparent .3deg 3deg)}
+.workspace :is(select,.upload,.recenter,.express button){background:#faf7e4;color:#1b1c11;border-color:#737557}
+.workspace :is(.active,.dock button:first-child,.upload:hover,.express button:hover){background:#ff7800!important;color:#161708;border-color:#a23a09!important}
+.workspace .plot{color:#ff931f;background-color:#252e1c}
+.workspace .toggle[aria-checked=true] i{background:#f70}
+.workspace .toggle i:after{background:white}
+.workspace .hint{width:min(95%,460px);white-space:normal;bottom:90px}
+.workspace .buddy{font-size:13px;background:#f6f1d9;border-radius:28px;padding:5px 10px;border:1px solid #777756}
+.workspace .avatar{width:42px;height:42px}
+.workspace .viewport{bottom:26%}
+.workspace .notice,.workspace .scan{color:#fff6d8;background:#282d1e}
+.workspace button:hover{color:#993600}
+.workspace .dock{bottom:14px}
+.workspace .graph{color:#aa4000}
+.workspace .desk{min-height:620px}
+@media(max-width:720px){.workspace .stage{height:610px}}

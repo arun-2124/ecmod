@@ -1,0 +1,61 @@
+.buddy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.35;
+  font:
+    500 15px/1.35 'Inter Tight',
+    sans-serif;
+  text-align: left;
+  animation: arrive 0.45s ease-out;
+}
+.buddy .avatar {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  width: 66px;
+  height: 66px;
+  flex: none;
+  background: #ff7900;
+  border: 1px solid #191a12;
+}
+.avatar img {
+  position: absolute;
+  max-width: none;
+  width: 214%;
+  left: -22%;
+  top: 3%;
+  animation: nod 4s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+.buddy button {
+  margin-left: auto;
+  padding: 9px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  color: inherit;
+  flex: none;
+}
+@keyframes nod {
+  50% {
+    transform: rotate(4deg) translateY(3%);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buddy,
+  .avatar img {
+    animation: none;
+  }
+}
+.still .buddy,
+.still .avatar img,
+.quiet .buddy,
+.quiet .avatar img {
+  animation: none;
+}

@@ -1,3 +1,4 @@
+import {KeyboardPractice} from './keyboard-practice'
 import {Pilot} from './pilot'
 import {Bot} from './bot'
 import React, { useEffect, useRef, useState } from 'react'
@@ -684,6 +685,7 @@ function Board({ startCamera }: { startCamera: boolean }) {
 function App() {
   const mode = new URLSearchParams(location.search).get('mode')
   const reduced = useReducedMotion()
+  if(mode==='keyboard-test')return <KeyboardPractice/>
   if(mode==='pilot'||mode==='dashboard')return <Pilot/>
   if (mode === 'demo' || mode === 'camera')
     return <Board startCamera={mode === 'camera'} />

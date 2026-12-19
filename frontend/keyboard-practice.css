@@ -1,0 +1,168 @@
+.practicePage {
+  min-height: 100dvh;
+  background: #c9ccac;
+  color: #171a10;
+  font:
+    500 16px "Inter Tight",
+    sans-serif;
+  padding: 2vh 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4vh;
+}
+.practicePage :is(nav, header, footer) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.practicePage nav {
+  border-bottom: 1px solid;
+  padding-bottom: 1.5vh;
+  position: relative;
+  z-index: 2;
+}
+.practicePage nav a {
+  margin-right: auto;
+  font-size: clamp(17px, 2vw, 27px);
+  font-weight: 900;
+  font-style: italic;
+}
+.practicePage button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  background: #f6f3de;
+  color: #191b11;
+  border: 1px solid;
+  border-radius: 24px;
+  padding: 9px 15px;
+  font-weight: 700;
+}
+.practicePage .startPractice,
+.practicePage button:hover:not(:disabled),
+.practicePage button.focused {
+  background: #ff7900;
+}
+.practicePage h1 {
+  font: 400 clamp(32px, 7vh, 88px)/1.15 Anton;
+  text-transform: uppercase;
+  margin: 3px 0;
+}
+.practicePage small {
+  font: 600 12px monospace;
+  display: block;
+  margin-top: 6px;
+}
+.practiceScore {
+  font-weight: 700;
+}
+.practiceOutput {
+  background: #f7f3df;
+  border: 1px solid;
+  padding: 1vh 2vw;
+  font-size: clamp(19px, 3.4vh, 38px);
+  font-weight: 700;
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.practiceOutput i {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: #ff7900;
+  vertical-align: middle;
+}
+.practiceKeys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, 1fr);
+  gap: 0.65vw;
+  background: #20261a;
+  padding: 1vw;
+  border-radius: 18px;
+  flex: 1;
+  min-height: 42vh;
+}
+.practiceKeys button {
+  border-radius: 10px;
+  font-size: clamp(18px, 4vh, 52px);
+  padding: 0;
+  min-height: 38px;
+}
+.practiceKeys button:nth-child(27),
+.practiceKeys button:nth-child(28) {
+  font-size: clamp(12px, 2vw, 29px);
+}
+.practiceHint {
+  font-weight: 700;
+}
+.practiceCal {
+  position: fixed;
+  inset: 0;
+  background: #20261a;
+  color: #fff8df;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.practicePage:has(.practiceCal) nav {
+  color: white;
+  border: none;
+}
+.practiceCal i,
+.practicePointer {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  background: #ff7900;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ff7900;
+  pointer-events: none;
+}
+.practicePointer {
+  background: transparent;
+  box-shadow: none;
+  border-color: #206bb6;
+}
+.practiceCal b,
+.practiceCal p {
+  background: #20261a;
+}
+.practiceCal i {
+  z-index: 3;
+}
+@media (max-width: 650px) {
+  .practicePage {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .practicePage button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .practiceKeys button {
+    padding: 0;
+    font-size: 21px;
+  }
+  .practicePage footer span {
+    display: none;
+  }
+  .practicePage nav {
+    gap: 4px;
+  }
+  .practiceKeys {
+    border-radius: 10px;
+  }
+  .practiceKeys button:nth-child(27),
+  .practiceKeys button:nth-child(28) {
+    font-size: 11px;
+  }
+}

@@ -1,3 +1,4 @@
+import {PipLanding} from './pip-landing'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -289,16 +290,7 @@ export function Introduction({
         </div>
 
         <div className="hero">
-          <div className="heroMedia" aria-hidden="true">
-            <img
-              className="heroPhoto"
-              src="/pip-hero.jpg"
-              alt=""
-              draggable={false}
-            />
-            <div className="heroScrim" />
-          </div>
-
+          <PipLanding reduced={reduced}/>
           <div className="copy">
             <div className="meta">EYE CONTROL × COMMUNICATION</div>
             <h1 className="headline">

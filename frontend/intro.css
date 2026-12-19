@@ -995,3 +995,18 @@ html:has(.singleScroll) {
   .benefits { flex-direction: column; align-items: stretch; }
   .jumpingPip { display: none; }
 }
+.pipScene{container-type:size}
+.pipScene .stageAnchor{position:absolute;width:max(100cqw,177.78cqh);height:auto;aspect-ratio:16/9;left:74%;top:50%;translate:-63% -50%}
+.emptyStage{width:100%;height:100%;display:block}
+.pipScene .heroScrim{background:linear-gradient(90deg,#c7c9a8 10%,#c7c9a8df 34%,transparent 59%)}
+.landingZone{position:absolute;left:63%;bottom:18.5%;width:27.5%;translate:-50% 0;isolation:isolate}
+.bb .pipReplay{display:block;position:relative;padding:0;background:none;border:none;width:100%;cursor:pointer}
+.fallingPip{display:block;width:100%;transform-origin:54% 98%;filter:drop-shadow(5px 9px 6px #26180547)}
+.seatShadow{position:absolute;bottom:-1%;width:90%;left:5%;height:10%;background:radial-gradient(ellipse,#281906bd,transparent 70%)}
+.crackMap{position:absolute;width:98%;left:1%;top:95%;stroke:#58412f;stroke-width:1.65;fill:none;filter:drop-shadow(0 1px 0 #fff9)}
+.stoneChip{position:absolute;width:2.4%;height:1.6%;bottom:3%;background:#dbc097;box-shadow:1px 2px #8d7554;visibility:hidden}
+.pipHello{position:absolute;top:1%;left:1%;padding:.2em .52em;border:2px solid #262719;border-radius:50%;font:bold clamp(20px,3vw,52px) 'Inter Tight',sans-serif;background:#ff7900;color:#17190d;box-shadow:2px 4px #262719;transform-origin:80% 100%;pointer-events:none;visibility:hidden}
+.pipHello:after{content:'';position:absolute;bottom:-14%;right:16%;width:24%;height:28%;background:#ff7900;clip-path:polygon(0 0,65% 0,100% 100%)}
+@media(min-aspect-ratio: 17/10){.pipScene .stageAnchor{top:45%}}
+@media(min-width:721px) and (max-width:900px){.hero .copy{width:47%}.pipScene .stageAnchor{left:75%}.landingZone{width:25%}}
+@media(max-width:720px){.hero:has(.pipScene){padding-top:330px}.pipScene .stageAnchor{width:800px;left:50%;top:0;translate:-63% 0}.pipScene .heroScrim{background:linear-gradient(transparent 60%,#c7c9a8 100%)}.landingZone{bottom:19%;width:26%}}

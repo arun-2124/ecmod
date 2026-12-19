@@ -18,6 +18,8 @@ from collections import deque
 from pathlib import Path
 
 import cv2
+from keyboard_test import KeyboardTest
+from screen_map import ScreenMap, eye_features
 import numpy as np
 import pyautogui
 import mediapipe as mp
@@ -219,7 +221,15 @@ def main() -> int:
     parser.add_argument("--scan", action="store_true", help="Select rows and letters with both eyes. No mouse movement.")
     parser.add_argument("--winks", action="store_true", help="Use separate left and right winks instead of both eyes")
     parser.add_argument("--steer", action="store_true", help="Relative cursor steering. Look back to center to stop.")
+    parser.add_argument("--screen", action="store_true", help="Calibrate absolute screen coordinates with 9 targets and 4 checks")
+    parser.add_argument("--keyboard-test", action="store_true", help="Full-screen gaze typing exercises with no OS input")
     args = parser.parse_args()
+    if args.keyboard_test:
+        if args.live or args.keyboard or args.winks or args.probe:
+            parser.error("--keyboard-test is a standalone dry run. Do not combine with --live, --keyboard, --winks or --probe.")
+        args.screen = True
+    if args.screen and (args.steer or args.scan):
+        parser.error("--screen is separate from --steer and --scan")
     if args.scan and args.steer:
         parser.error("Choose --scan or --steer")
 
@@ -251,6 +261,7 @@ def main() -> int:
     )
 
     screen_w, screen_h = pyautogui.size()
+    practice = KeyboardTest(screen_w,screen_h) if args.keyboard_test else None
     cap = connect(args.camera)
     if cap is None:
         return 1
@@ -258,7 +269,7 @@ def main() -> int:
         print("Usable video received. Face detection not tested.")
         cap.release()
         return 0
-    if live_mode and args.keyboard:
+    if live_mode and args.keyboard and not args.screen:
         open_keyboard()
     paused = down = False
     armed = None
@@ -290,6 +301,14 @@ def main() -> int:
         if args.scan:
             cv2.namedWindow("BlinkBridge Desktop Companion")
             cv2.setWindowProperty("BlinkBridge Desktop Companion",cv2.WND_PROP_TOPMOST,1)
+        window = "BlinkBridge Desktop Companion"
+        mapping = ScreenMap(screen_w,screen_h)
+        def fullscreen():
+            cv2.namedWindow(window,cv2.WINDOW_NORMAL)
+            cv2.moveWindow(window,0,0)
+            cv2.setWindowProperty(window,cv2.WND_PROP_FULLSCREEN,cv2.WINDOW_FULLSCREEN)
+        if args.screen:
+            fullscreen()
         start_wall = time.monotonic()
         failed_reads = 0
         while True:
@@ -307,6 +326,9 @@ def main() -> int:
                 neutral = 0
                 blink = BlinkSelect()
                 history.clear()
+                mapping.interrupt()
+                if practice:
+                    practice.interrupt()
                 scan = Scan()
                 failed_reads += 1
                 if failed_reads >= 25:
@@ -327,6 +349,9 @@ def main() -> int:
                 neutral = 0
                 blink = BlinkSelect()
                 history.clear()
+                mapping.interrupt()
+                if practice:
+                    practice.interrupt()
                 scan = Scan()
                 cal_samples.clear()
                 left_wink_start = None
@@ -349,7 +374,24 @@ def main() -> int:
                             return (pts[i].y-(pts[a].y+pts[b].y)/2)/max(.01,pts[b].x-pts[a].x)
                         ry = (vertical(468,33,133)+vertical(473,362,263))/2
                     eyes_open = min(left_ear,right_ear)>open_threshold
-                    if not calibrated and not eyes_open:
+                    if args.screen:
+                        rx,ry=eye_features(pts,frame.shape[1],frame.shape[0])
+                    if args.screen and not calibrated:
+                        if min(left_ear,right_ear)>.16:
+                            mapping.feed(now,(rx,ry,left_ear,right_ear))
+                        else:
+                            mapping.interrupt()
+                        if mapping.ready:
+                            calibrated=True
+                            baseline=np.median(mapping.points,axis=0)
+                            open_threshold=min(baseline[2:])*.81
+                            wink_threshold=min(baseline[2:])*.59
+                            if live_mode:
+                                cv2.setWindowProperty(window,cv2.WND_PROP_FULLSCREEN,cv2.WINDOW_NORMAL)
+                                cv2.resizeWindow(window,480,360)
+                                if args.keyboard:
+                                    open_keyboard()
+                    elif not calibrated and not eyes_open:
                         cal_samples.clear()
                         status_text = "Open both eyes to calibrate"
                     elif not calibrated:
@@ -379,7 +421,12 @@ def main() -> int:
                                 target_window = user.GetForegroundWindow()
                             if hit and target_window != user.GetForegroundWindow():
                                 hit = False
-                            if args.scan:
+                            if practice:
+                                if before is None and blink.start is not None:
+                                    practice.close()
+                                if before is not None and blink.start is None:
+                                    practice.release(hit)
+                            elif args.scan:
                                 status_text = "Select row" if scan.row is None else "Select key"
                                 key_name = scan.tick(now,hit,not eyes_open or blink.start is not None)
                                 if key_name:
@@ -417,8 +464,11 @@ def main() -> int:
                                     if not live_mode:
                                         status_text=f"Preview pointer {int(cur_x)}, {int(cur_y)}"
                                 else:
-                                    tx = np.clip((mx-center_rx)*4.5+.5,.005,.995)*screen_w
-                                    ty = np.clip((my-center_ry)*4.5+.5,.005,.995)*screen_h
+                                    if args.screen:
+                                        tx,ty=np.clip(mapping.predict((mx,my)),1,mapping.size-2)
+                                    else:
+                                        tx = np.clip((mx-center_rx)*4.5+.5,.005,.995)*screen_w
+                                        ty = np.clip((my-center_ry)*4.5+.5,.005,.995)*screen_h
                                     distance = np.hypot(tx-cur_x,ty-cur_y)
                                     if distance>18:
                                         alpha = min(.16,32/distance)
@@ -427,6 +477,8 @@ def main() -> int:
                                         if live_mode:
                                             pyautogui.moveTo(cur_x,cur_y)
 
+                        if practice and eyes_open and len(history)>=5 and blink.start is None:
+                            practice.track(now,cur_x,cur_y)
                         if args.winks:
                             # Left eye single wink -> Left Click
                             if left_ear < wink_threshold and right_ear > open_threshold:
@@ -460,7 +512,7 @@ def main() -> int:
                                         if live_mode:
                                             pyautogui.click(button="right")
 
-                        if not args.scan:
+                        if not args.scan and not practice:
                             # Head shake -> Close active tab (Ctrl+W)
                             span = max(.01,pts[263].x-pts[33].x)
                             yaw = (pts[1].x-(pts[33].x+pts[263].x)/2)/span
@@ -498,18 +550,35 @@ def main() -> int:
             last_frame=now
             cv2.putText(frame, ("LIVE " if live_mode else "TEST ")+status_text, (18, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (0, 118, 255), 2)
             cv2.putText(frame, "F9: Pause | Esc: Quit | R: Reset | Corner: Stop", (18, frame.shape[0] - 18), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (230, 230, 210), 1)
-            cv2.imshow("BlinkBridge Desktop Companion", frame)
+            if practice and calibrated:
+                frame=practice.draw((cur_x,cur_y),status_text,neutral>=8 and not paused)
+            elif args.screen and (not calibrated or not live_mode):
+                frame=mapping.draw(paused,(cur_x,cur_y),status_text)
+            cv2.imshow(window, frame)
             key = cv2.waitKey(1) & 0xFF
             if key == 27 or cv2.getWindowProperty("BlinkBridge Desktop Companion",cv2.WND_PROP_VISIBLE)<1:
                 break
+            if practice and calibrated and key in (ord("t"),ord("T"),ord("n"),ord("N")):
+                if key in (ord("n"),ord("N")):
+                    practice.task=(practice.task+1)%len(practice.tasks)
+                practice.reset()
+                blink=BlinkSelect()
+                history.clear()
+                neutral=0
             if key in (ord("r"), ord("R")):
                 armed = left_wink_start = right_wink_start = None
                 neutral = 0
                 blink = BlinkSelect()
                 history.clear()
+                mapping.interrupt()
+                if practice:
+                    practice.interrupt()
                 scan = Scan()
                 nose_history.clear()
                 calibrated = False
+                if args.screen:
+                    mapping=ScreenMap(screen_w,screen_h)
+                    fullscreen()
                 cal_samples.clear()
                 status_text = "Look at screen center for 2s to calibrate..."
 

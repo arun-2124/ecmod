@@ -483,6 +483,7 @@ export function EyeControl() {
         </div>
 
         <div className="ecControls">
+          <a className="ecBtn" href="?mode=keyboard-test">Keyboard test &nearr;</a>
           <div className="scanModes">
             {[true, false].map((v) => (
               <button

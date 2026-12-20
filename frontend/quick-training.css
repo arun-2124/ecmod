@@ -1,0 +1,256 @@
+#guide .qtSteps {
+  margin-top: 112px;
+}
+#guide article,
+#guide .qtConfig,
+#board .qtAdd {
+  border: 1px solid #ffffff70;
+  border-radius: 18px;
+  background: #fffdf0aa;
+  color: #17190f;
+  padding: clamp(18px, 2vw, 36px);
+  line-height: 1.5;
+}
+#guide article {
+  background: #f2f1df;
+}
+#guide article small {
+  font: 700 13px monospace;
+  letter-spacing: 0.08em;
+  color: #8b3900;
+}
+#guide article h3 {
+  margin: 12px 0 6px;
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.1;
+}
+#guide .qtConfig,
+#board .qtAdd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+#guide fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#guide fieldset button {
+  margin: 8px 6px 0 0;
+}
+#guide button[aria-pressed="true"] {
+  background: #17190f;
+  color: white;
+}
+#guide .qtPrivacy {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+#board .qtAdd {
+  align-items: end;
+  padding: 16px;
+}
+#board .qtAdd label {
+  flex: 1 1 260px;
+  font-size: 14px;
+  font-weight: 700;
+}
+#board .qtAdd input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 10px;
+  border: 1px solid #5558;
+  border-radius: 8px;
+  margin-top: 6px;
+  background: #fffef6;
+  color: #17190f;
+  box-sizing: border-box;
+}
+#board .qbGridWrap {
+  margin-top: 114px;
+}
+#board .qtItem {
+  position: relative;
+  min-width: 0;
+}
+#board .qbCard {
+  width: 100%;
+  height: 100%;
+  overflow-wrap: anywhere;
+}
+#board .qtRemove {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  text-decoration: underline;
+  padding: 6px;
+  font-size: 14px;
+}
+#board .qbDraftText {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#board .qbDraftBar {
+  flex-wrap: wrap;
+}
+.qtSession {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  border: none;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: auto;
+  color: #16180d;
+  background: radial-gradient(ellipse at center, #f6f4de, #c7c9a8);
+  font:
+    500 18px/1.4 "Inter Tight",
+    sans-serif;
+}
+.qtSession button {
+  background: #fffcf1;
+  border: 1px solid #15180e66;
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: #15180e;
+}
+.qtSession button:focus-visible {
+  outline: 4px solid #005ddd;
+}
+.qtSession header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 6px 2vw;
+  gap: 8px;
+  z-index: 3;
+  font-size: clamp(13px, 2vw, 17px);
+}
+.qtSession header strong {
+  margin-right: auto;
+}
+.qtSession .qtCenter,
+.qtSession .qtInstructions {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(94%, 660px);
+}
+.qtSession .qtCenter button {
+  margin: 5px;
+}
+.qtSession .qtCenter h2 {
+  font:
+    400 clamp(36px, 6vw, 76px)/1 Anton,
+    sans-serif;
+  text-transform: uppercase;
+  margin: 0;
+}
+.qtSession .qtInstructions {
+  font-size: clamp(14px, 2.2vmin, 22px);
+}
+.qtInstructions strong {
+  font-size: 1.35em;
+}
+.qtSession .qtDot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #17190f;
+  display: grid;
+  place-items: center;
+}
+.qtDot:after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: #ff7100;
+  border: 4px solid black;
+  border-radius: 50%;
+}
+.qtSession .qtTarget {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 42%;
+  height: 27%;
+  font-size: clamp(18px, 4vmin, 50px);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.qtSession [data-goal="true"] {
+  box-shadow: 0 0 0 4px #17190f;
+  background: #ff812b;
+}
+.qtSession [data-focus="true"] {
+  outline: 5px solid #006d78;
+  outline-offset: 4px;
+}
+.qtTarget span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 12px;
+  background: #006d78;
+}
+.qtSession .qtReset {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+}
+@media (max-height: 560px) {
+  .qtSession .qtTarget {
+    height: 18%;
+  }
+  .qtSession header {
+    padding: 0 1vw;
+  }
+  .qtSession button {
+    min-height: 32px;
+    padding: 4px 8px;
+  }
+  .qtSession .qtDot {
+    width: 26px;
+    height: 26px;
+  }
+  .qtSession .qtInstructions {
+    font-size: 13px;
+  }
+}
+#board .qtWords {
+  display: flex;
+  gap: 8px;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+}
+#board .qtWords button {
+  flex: 1 1 80px;
+  justify-content: center;
+  min-height: 46px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+}
+#board .qtWords button:is(:hover, :focus-visible) {
+  background: var(--orange);
+}

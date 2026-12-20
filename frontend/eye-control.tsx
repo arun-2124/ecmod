@@ -30,44 +30,6 @@ const ROWS = [
   ["Z", "X", "C", "V", "B", "N", "M"],
 ];
 
-const DICTIONARY = [
-  "hello",
-  "help",
-  "water",
-  "please",
-  "thank",
-  "you",
-  "need",
-  "break",
-  "yes",
-  "no",
-  "food",
-  "doctor",
-  "medicine",
-  "pain",
-  "cold",
-  "warm",
-  "family",
-  "call",
-  "good",
-  "morning",
-  "night",
-  "okay",
-  "stop",
-  "wait",
-  "sorry",
-  "love",
-  "home",
-  "window",
-  "light",
-  "music",
-  "read",
-  "sleep",
-  "tired",
-  "happy",
-  "comfortable",
-];
-
 export function EyeControl() {
   const [scan, changeMode] = useState(true);
   const cam = useFaceTracking(useCalibration(), defaults, () => {});
@@ -155,23 +117,8 @@ export function EyeControl() {
     shut(false);
     if (live && !paused) stageRef.current?.scrollIntoView({ block: "center" });
   }, [live, paused, scan, winks]);
-  const currentWord = useMemo(() => {
-    const parts = draft.split(/\s+/);
-    return (parts[parts.length - 1] || "").toLowerCase();
-  }, [draft]);
-
-  const suggestions = useMemo(() => {
-    if (!currentWord) return ["HELLO", "HELP", "WATER"];
-    const matches = DICTIONARY.filter(
-      (w) => w.startsWith(currentWord) && w !== currentWord,
-    ).slice(0, 3);
-    return matches.length
-      ? matches.map((w) => w.toUpperCase())
-      : ["PLEASE", "THANK", "YES"];
-  }, [currentWord]);
-
+  const quick = useMemo(() => picks(draft), [draft]);
   const undo = useRef<string[]>([]);
-  const quick = useMemo(() => picks(draft, DICTIONARY), [draft]);
   function applyKey(key: string) {
     if (paused) return;
     if (key !== "SPEAK") setConfirmSpeak(false);
@@ -672,8 +619,8 @@ export function EyeControl() {
         ) : (
           <>
             <div className="ecSuggestions">
-              <small>SUGGESTIONS</small>
-              {suggestions.map((word) => {
+              <small>{!draft.trim() || draft.endsWith(" ") ? "QUICK PHRASES" : "SUGGESTIONS"}</small>
+              {quick.map((word) => {
                 const keyId = `WORD:${word}`;
                 return (
                   <button

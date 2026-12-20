@@ -79,10 +79,10 @@ const FEATURES = [
 const SECTIONS = [
   ['home', 'Home'],
   ['story', 'Blink'],
-  ['board', 'Phrases'],
+  ['guide', 'How it works'],
+  ['board', 'Quick Phrases'],
   ['pilot', 'Eye Pilot'],
   ['control', 'Eye Control'],
-  ['guide', 'Guide'],
 ] as const
 
 export function Introduction({
@@ -192,12 +192,13 @@ export function Introduction({
   }
 
   useEffect(() => {
-    if(location.hash !== '#control') return
+    const target = location.hash.slice(1)
+    if(!['control','guide','board'].includes(target)) return
     let mounted=true
     document.fonts.ready.then(()=>requestAnimationFrame(()=>{
       if(!mounted)return
       ScrollTrigger.refresh()
-      document.getElementById('control')?.scrollIntoView({behavior:'instant'})
+      document.getElementById(target)?.scrollIntoView({behavior:'instant'})
     }))
     return ()=>{mounted=false}
   }, [])
@@ -276,7 +277,7 @@ export function Introduction({
           >
             <Contrast />
           </button>
-          <button className="orange" onClick={start}>
+          <button className="orange" onClick={() => jumpTo('board')}>
             Try Phrases <ArrowUpRight />
           </button>
           <button
@@ -435,8 +436,8 @@ export function Introduction({
               />
             </div>
 
-            <button className="orange" onClick={() => jumpTo('board')}>
-              Try Quick Phrases <ArrowUpRight />
+            <button className="orange" onClick={() => jumpTo('guide')}>
+              How it works <ArrowUpRight />
             </button>
           </div>
         </div>
@@ -454,7 +455,7 @@ export function Introduction({
       <EyeControl />
 
       {/* 05 — WALKTHROUGH */}
-      <section id="guide" className="walkthrough">
+      <section id="walkthrough" className="walkthrough">
         <div>
           <div className="meta">HOW IT WORKS</div>
           <h2>

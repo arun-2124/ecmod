@@ -1,3 +1,4 @@
+import { suggestions, insertPick } from './quick-words'
 import {KeyboardPractice} from './keyboard-practice'
 import {Pilot} from './pilot'
 import {Bot} from './bot'
@@ -22,42 +23,6 @@ const phrases = [
   ['I need a short break', 'எனக்கு ஒரு சிறிய ஓய்வு தேவை'],
 ]
 const rows = ['ABCDEF', 'GHIJKL', 'MNOPQR', 'STUVWX', 'YZ ']
-function completions(text: string, recent: string[][]) {
-  const vocabulary = [...recent, ...phrases]
-    .map((pair) => pair[0].toUpperCase())
-    .concat([
-      'I NEED HELP',
-      'I NEED A BREAK',
-      'PLEASE WAIT',
-      'YES',
-      'NO',
-      'THANK YOU',
-      'HELLO',
-      'I AM COMFORTABLE',
-      'PLEASE CLOSE THE DOOR',
-      'I WOULD LIKE TO REST',
-      'I AM HUNGRY',
-      'PLEASE ADJUST THE LIGHT',
-      'I NEED MY GLASSES',
-    ])
-  const parts = text.toUpperCase().split(/\s+/)
-  const prefix = parts.pop() || ''
-  const previous = parts.at(-1)
-  const scores = new Map<string, number>()
-  for (const sentence of vocabulary) {
-    const words = sentence.split(' ')
-    words.forEach((word, i) => {
-      if (word.startsWith(prefix) && word !== prefix) {
-        const score = previous && words[i - 1] === previous ? 10 : 1
-        scores.set(word, (scores.get(word) || 0) + score)
-      }
-    })
-  }
-  return [...scores]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([word]) => word)
-}
 type Item = { label: string; sub?: string; run: () => void }
 function useScanner(items: Item[], enabled: boolean, speed: number) {
   const [index, set] = useState(0)
@@ -194,10 +159,12 @@ function CommunicationStage({
   view,
   items,
   index,
+  preview,
 }: {
   view: string
   items: Item[]
   index: number
+  preview: string | null
 }) {
   const View =
     view === 'Settings'
@@ -210,7 +177,20 @@ function CommunicationStage({
   return (
     <section>
       <h1>{view}</h1>
-      <View items={items} index={index} />
+      {view === 'Letters' && preview !== null ? (
+        <>
+          <div className="wordPreview" aria-live="polite">
+            <strong>{preview || 'Type two letters'}</strong>
+            <span>{items.length > rows.length ? 'Word suggestions' : 'Type or choose letters'}</span>
+          </div>
+          {items.length > rows.length && (
+            <div className="wordStrip" role="group" aria-label="Word suggestions">
+              <QuickPhrasesView items={items.slice(rows.length)} index={index - rows.length} />
+            </div>
+          )}
+          <View items={items.slice(0, rows.length)} index={index} />
+        </>
+      ) : <View items={items} index={index} />}
     </section>
   )
 }
@@ -295,19 +275,21 @@ function DiagnosticsDrawer({
 function Board({ startCamera }: { startCamera: boolean }) {
   const [p, save] = useState<Settings>(() => ({
     ...defaults,
+    suggestions: "Manual Open",
     ...JSON.parse(localStorage.getItem('blink') || '{}'),
   }))
-  const [view, setView] = useState('Quick phrases')
-  const [history, edit] = useState<string[]>([])
+  const example = !startCamera && new URLSearchParams(location.search).get('example') === 'he'
+  const [view, setView] = useState(example ? 'Letters' : 'Quick phrases')
+  const [history, edit] = useState<string[]>(example ? ['H','HE'] : [])
   const [recent, remember] = useState<string[][]>([])
   const [diag, toggle] = useState(false)
-  const [words, suggest] = useState<string[]>([])
   const [pulse, flash] = useState(0)
   const g = useCalibration()
   const speech = useSpeech()
   const osReduced = useReducedMotion()
   const reduced = osReduced || p.motion === 'Reduced'
   const draft = history.at(-1) || ''
+  const words = suggestions(draft, draft.length, recent.map(pair => pair[0]))
   const cam = useFaceTracking(g, p, () => activate())
   const { d, live } = cam
   const single = p.mode === 'Single Switch'
@@ -361,7 +343,6 @@ function Board({ startCamera }: { startCamera: boolean }) {
       action(
         p.language === 'Tamil only' ? pair[1] : pair[0],
         () => {
-          suggest([])
           add((draft + ' ' + pair[p.language === 'Tamil only' ? 1 : 0]).trim())
           remember([pair, ...recent.filter((a) => a !== pair)].slice(0, 4))
         },
@@ -384,7 +365,6 @@ function Board({ startCamera }: { startCamera: boolean }) {
       action(c === ' ' ? 'Space' : c, () => {
         const next = draft + c
         add(next)
-        suggest(completions(next, recent))
         go('Letters')
       }),
     )
@@ -421,8 +401,7 @@ function Board({ startCamera }: { startCamera: boolean }) {
     items = words.length
       ? words.map((w) =>
           action(w, () => {
-            add(draft.replace(/[^ ]*$/, w) + ' ')
-            suggest([])
+            add(insertPick(draft, w))
             go('Letters')
           }),
         )
@@ -436,11 +415,9 @@ function Board({ startCamera }: { startCamera: boolean }) {
         action('Backspace', () => {
           const parts = Array.from(new Intl.Segmenter().segment(draft))
           add(draft.slice(0, parts.at(-1)?.index ?? 0))
-          suggest([])
         }),
         action('Undo', () => {
           edit(history.slice(0, -1))
-          suggest([])
         }),
         nav('Break'),
         nav('Settings'),
@@ -449,17 +426,16 @@ function Board({ startCamera }: { startCamera: boolean }) {
     controls.push(
       action('Clear', () => {
         add('')
-        suggest([])
       }),
     )
   if (p.suggestions !== 'Off' && view === 'Letters')
     controls.push(nav('Suggestions'))
-  if (p.suggestions === 'Manual Open' && view === 'Letters')
+  const inlineWords = example || p.suggestions === 'Manual Open'
+  if (inlineWords && view === 'Letters')
     items.push(
       ...words.map((w) =>
         action(w, () => {
-          add(draft.replace(/[^ ]*$/, w) + ' ')
-          suggest([])
+          add(insertPick(draft, w))
         }),
       ),
     )
@@ -510,6 +486,18 @@ function Board({ startCamera }: { startCamera: boolean }) {
   current.current = activate
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return
+      if (view === 'Letters' && !live && !single && !diag && !cam.loading &&
+          (/^[a-z]$/i.test(e.key) || e.key === 'Backspace')) {
+        e.preventDefault()
+        if (e.repeat) return
+        edit(prev => {
+          const text = prev.at(-1) || ''
+          return [...prev, e.key === 'Backspace' ? text.slice(0,-1) : text + e.key.toUpperCase()]
+        })
+        scanner.reset()
+        return
+      }
       if (!['Space', 'Enter', 'KeyL', 'KeyC', 'KeyH'].includes(e.code)) return
       if (e.code === 'Enter' && !single) return
       e.preventDefault()
@@ -542,7 +530,7 @@ function Board({ startCamera }: { startCamera: boolean }) {
       window.removeEventListener('keyup', release)
       window.removeEventListener('blur', blur)
     }
-  }, [live, single])
+  }, [live, single, view, diag, cam.loading])
   const help: Record<string, string> = {
     Settings:
       'Choose a setting to cycle through its options. Changes save on this device.',
@@ -598,7 +586,7 @@ function Board({ startCamera }: { startCamera: boolean }) {
           </button>
         </header>
         <div className="layout">
-          <CommunicationStage view={view} items={items} index={scanner.index} />
+          <CommunicationStage view={view} items={items} index={scanner.index} preview={inlineWords ? draft : null} />
           <div
             className={
               'right ' +
@@ -645,7 +633,7 @@ function Board({ startCamera }: { startCamera: boolean }) {
                       ? p.mode + ' · ' + p.hold + ' ms'
                       : 'Demo · Hold Space ' + p.hold + ' ms, then release')}
               </p>
-              {!live && !single && <p>L　Light　　 C　Cover　　 H　Drift</p>}
+              {!live && !single && <p>{view === 'Letters' ? 'Type A–Z · Backspace to delete' : 'L　Light　　 C　Cover　　 H　Drift'}</p>}
             </div>
           </div>
         </div>

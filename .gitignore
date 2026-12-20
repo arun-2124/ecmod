@@ -27,3 +27,13 @@ backend/.env
 Thumbs.db
 .vscode/
 .idea/
+
+.vercel/
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key

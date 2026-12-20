@@ -523,7 +523,8 @@
   margin: auto;
   background: #0b0c09;
   color: white;
-  width: min(90vw, 1050px);
+  width: min(90vw, 50.625svh);
+  aspect-ratio: 9 / 16;
   border: 1px solid #fff3;
   border-radius: 16px;
   padding: 0;
@@ -841,6 +842,9 @@ html:has(.singleScroll) {
   margin-top: 98px;
   margin-bottom: 18px;
 }
+.qbPeekPip, .qbPeekPaws {
+  left: var(--pip-desktop);
+}
 .qbPeekPip {
   position: absolute;
   top: -102px;
@@ -1032,10 +1036,15 @@ html:has(.singleScroll) {
   padding: 4vw 4.5vw 5vw !important;
 }
 @media (max-width: 820px) {
+  .qbPeekPip, .qbPeekPaws { left: var(--pip-tablet); }
   .qbGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
+  .qbPeekPip, .qbPeekPaws { left: 50%; }
   .qbGrid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qbPeekPip, .qbPeekPaws { transition: none; }
 }
 
 @media (max-width: 720px) {

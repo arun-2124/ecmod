@@ -1,0 +1,17 @@
+**/.env*
+**/*.db*
+**/*.sqlite*
+**/.venv/**
+**/venv/**
+**/node_modules/**
+**/dist/**
+**/__pycache__/**
+**/.pytest_cache/**
+**/*.pem
+**/*.key
+frontend/desktop_companion/**
+frontend/*.docx
+frontend/*.pdf
+frontend/*.txt
+frontend/check-bb.png
+backend/tests/**

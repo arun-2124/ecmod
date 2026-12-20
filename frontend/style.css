@@ -440,3 +440,23 @@
 @media(max-width:650px){.right:has(.boardArt) .avatar{display:block}}
 .choices button{transition:transform .2s,box-shadow .2s}
 .choices button:hover{transform:perspective(600px) rotateX(4deg) translateY(-3px);box-shadow:0 6px #252712}
+
+.hud .wordPreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.hud .wordPreview strong { font-size: 20px; overflow-wrap: anywhere; }
+.hud .wordPreview span { flex-shrink: 0; }
+.hud .wordStrip .choices { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.hud .wordStrip button {
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 8px;
+  background: #fff8e9;
+  border: 2px solid #b25000;
+}
+.hud .wordStrip button.selected { background: #ff7600; }

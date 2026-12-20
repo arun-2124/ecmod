@@ -81,7 +81,30 @@ export function QuickBoard() {
         </div>
       </div>
 
-      <div className="qbGrid">
+      <div className="qbGridWrap">
+        {/* Cute handmade cotton Pip peeking from behind the top row of cards */}
+        <div
+          className="qbPeekPip"
+          aria-hidden="true"
+          style={{
+            left: `${((scanIndex % 3) + 0.5) * 33.333}%`,
+          }}
+        >
+          <img src="/pip-wave.png" alt="" draggable={false} />
+        </div>
+        {/* Pip's knitted mitten paws resting on the top rim of the active top card */}
+        <div
+          className="qbPeekPaws"
+          aria-hidden="true"
+          style={{
+            left: `${((scanIndex % 3) + 0.5) * 33.333}%`,
+          }}
+        >
+          <span className="qbPaw" />
+          <span className="qbPaw" />
+        </div>
+
+        <div className="qbGrid">
         {PHRASES.map(([en, ta], i) => {
           const active = scanning && !confirming && scanIndex === i
           return (
@@ -98,6 +121,7 @@ export function QuickBoard() {
             </button>
           )
         })}
+        </div>
       </div>
 
       <div className="qbDraftBar">

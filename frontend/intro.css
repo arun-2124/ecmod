@@ -523,7 +523,8 @@
   margin: auto;
   background: #0b0c09;
   color: white;
-  width: min(90vw, 1050px);
+  width: min(90vw, 50.625svh);
+  aspect-ratio: 9 / 16;
   border: 1px solid #fff3;
   border-radius: 16px;
   padding: 0;

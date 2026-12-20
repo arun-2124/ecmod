@@ -13,7 +13,7 @@ import {
   Menu,
   Volume2,
 } from 'lucide-react'
-import clip from './blinkbridge.mp4?url'
+import clip from './blinkbridge-demo.mp4?url'
 import '@fontsource/anton/latin-400.css'
 import '@fontsource/inter-tight/latin-500.css'
 import '@fontsource/inter-tight/latin-700.css'

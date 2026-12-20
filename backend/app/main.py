@@ -32,6 +32,7 @@ from app.routers import (
     exports,
     health,
     language,
+    lexicon,
     protocols,
     reliability,
     replay,
@@ -134,6 +135,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     # Register all modular routers
     app.include_router(health.router)
     app.include_router(language.router)
+    app.include_router(lexicon.router)
     app.include_router(calibration.router)
     app.include_router(protocols.router)
     app.include_router(evaluation.router)

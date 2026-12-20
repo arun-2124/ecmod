@@ -144,6 +144,42 @@ CREATE TABLE IF NOT EXISTS phrase_usage_stats (
     last_selected_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS lexicon_entries (
+    entry_id TEXT PRIMARY KEY,
+    entry_type TEXT NOT NULL CHECK (entry_type IN ('word', 'phrase')),
+    lang TEXT NOT NULL DEFAULT 'en' CHECK (lang IN ('en', 'ta')),
+    text TEXT NOT NULL,
+    normalized_text TEXT NOT NULL,
+    ta_text TEXT,
+    first_letter TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'daily',
+    base_priority REAL NOT NULL DEFAULT 50.0,
+    usage_count INTEGER NOT NULL DEFAULT 0 CHECK (usage_count >= 0),
+    last_used_at TEXT,
+    is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE(entry_type, lang, normalized_text)
+);
+
+CREATE TABLE IF NOT EXISTS lexicon_user_stats (
+    participant_id TEXT NOT NULL,
+    entry_id TEXT NOT NULL REFERENCES lexicon_entries(entry_id) ON DELETE CASCADE,
+    usage_count INTEGER NOT NULL DEFAULT 0 CHECK (usage_count >= 0),
+    last_used_at TEXT,
+    PRIMARY KEY (participant_id, entry_id)
+);
+
+CREATE TABLE IF NOT EXISTS lexicon_bigrams (
+    prev_word TEXT NOT NULL,
+    next_word TEXT NOT NULL,
+    lang TEXT NOT NULL DEFAULT 'en' CHECK (lang IN ('en', 'ta')),
+    base_weight REAL NOT NULL DEFAULT 50.0,
+    transition_count INTEGER NOT NULL DEFAULT 0 CHECK (transition_count >= 0),
+    last_used_at TEXT,
+    PRIMARY KEY (prev_word, next_word, lang)
+);
+
 CREATE INDEX IF NOT EXISTS idx_calibration_participant ON calibration_profiles (participant_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_sessions_mode_synth ON sessions (detector_mode, is_synthetic);
 CREATE INDEX IF NOT EXISTS idx_sessions_participant ON sessions (participant_id);
@@ -152,6 +188,9 @@ CREATE INDEX IF NOT EXISTS idx_events_session_time ON events (session_id, client
 CREATE INDEX IF NOT EXISTS idx_events_trial_type ON events (trial_id, event_type);
 CREATE INDEX IF NOT EXISTS idx_reliability_session ON reliability_windows (session_id, client_start_ms);
 CREATE INDEX IF NOT EXISTS idx_phrases_active_order ON phrase_catalogue (is_active, sort_order);
+CREATE INDEX IF NOT EXISTS idx_lexicon_prefix ON lexicon_entries (is_active, entry_type, lang, first_letter, normalized_text);
+CREATE INDEX IF NOT EXISTS idx_lexicon_usage ON lexicon_entries (is_active, usage_count DESC, base_priority DESC);
+CREATE INDEX IF NOT EXISTS idx_lexicon_bigrams_prev ON lexicon_bigrams (lang, prev_word, transition_count DESC, base_weight DESC);
 """
 
 
@@ -244,12 +283,64 @@ def _seed_canonical_traces(conn: sqlite3.Connection) -> None:
             )
 
 
+def _seed_lexicon(conn: sqlite3.Connection) -> None:
+    seed_file = DATA_DIR / "seed_lexicon.json"
+    if not seed_file.exists():
+        return
+    payload = json.loads(seed_file.read_text(encoding="utf-8"))
+    now = utc_now_iso()
+    with transaction(conn):
+        for entry_type, key in (("word", "words"), ("phrase", "phrases")):
+            for item in payload.get(key, []):
+                raw_text = str(item["text"]).strip()
+                if not raw_text:
+                    continue
+                norm = " ".join(raw_text.lower().split())
+                first_letter = norm[0].upper()
+                slug = "".join(ch if ch.isalnum() else "_" for ch in norm).strip("_")[:48]
+                entry_id = f"lex_{entry_type[0]}_{slug}"
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO lexicon_entries
+                        (entry_id, entry_type, lang, text, normalized_text, ta_text, first_letter,
+                         category, base_priority, usage_count, last_used_at, is_active, created_at, updated_at)
+                    VALUES (?, ?, 'en', ?, ?, ?, ?, ?, ?, 0, NULL, 1, ?, ?)
+                    """,
+                    (
+                        entry_id,
+                        entry_type,
+                        raw_text,
+                        norm,
+                        item.get("ta_text"),
+                        first_letter,
+                        str(item.get("category", "daily")),
+                        float(item.get("base_priority", 60.0)),
+                        now,
+                        now,
+                    ),
+                )
+        for bg in payload.get("bigrams", []):
+            prev_w = str(bg["prev_word"]).strip().lower()
+            next_w = str(bg["next_word"]).strip().lower()
+            if not prev_w or not next_w:
+                continue
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO lexicon_bigrams
+                    (prev_word, next_word, lang, base_weight, transition_count, last_used_at)
+                VALUES (?, ?, 'en', ?, 0, NULL)
+                """,
+                (prev_w, next_w, float(bg.get("base_weight", 60.0))),
+            )
+
+
 def init_db(db_path: Path) -> None:
-    """Create schema and idempotently seed bilingual phrases and canonical replay traces."""
+    """Create schema and idempotently seed bilingual phrases, A-Z lexicon, and canonical replay traces."""
     conn = get_connection(db_path)
     try:
         conn.executescript(SCHEMA_SQL)
         _seed_phrases(conn)
+        _seed_lexicon(conn)
         _seed_canonical_traces(conn)
     finally:
         conn.close()

@@ -16,7 +16,7 @@ from app.errors import PrivacyViolationError
 PARTICIPANT_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{3,48}$")
 UUID_OR_SLUG_PATTERN = re.compile(r"^[A-Za-z0-9_.:-]{3,80}$")
 EMAIL_PATTERN = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}(?!\d)")
+PHONE_PATTERN = re.compile(r"(?<![A-Za-z0-9_])(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3}\)?[\s.-]?)\d{3}[\s.-]?\d{4}(?![A-Za-z0-9_])")
 DATA_URI_PATTERN = re.compile(r"data:(?:image|audio|video)/[a-zA-Z0-9.+-]+;base64,", re.IGNORECASE)
 BASE64_BLOB_PATTERN = re.compile(r"^[A-Za-z0-9+/=]{256,}$")
 
